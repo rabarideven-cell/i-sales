@@ -1,0 +1,1241 @@
+# PROJECT: DIGIZIEFM – AI-POWERED SALES INTELLIGENCE & EMAIL AUTOMATION PLATFORM
+
+## 1. YOUR ROLE
+
+Act as a Senior SaaS Product Architect, Full-Stack Developer, AI Engineer, UX/UI Designer, and Business Automation Consultant.
+
+I want you to design and build a professional, production-ready B2B Sales Automation Platform for iPath Infotech, operating under the DigizieFM brand.
+
+This must be a functional application, not just a dashboard prototype or static UI.
+
+The primary objective is to automate the complete sales prospecting process:
+
+1. Lead acquisition and import.
+2. Company and contact identification.
+3. Company profile enrichment.
+4. Deep AI-powered company research.
+5. Identification of business opportunities.
+6. Personalised initial email generation.
+7. Human review and approval.
+8. Email dispatch.
+9. AI-generated follow-up sequences.
+10. Follow-up scheduling and tracking.
+11. Lead engagement and opportunity management.
+12. Sales pipeline reporting and analytics.
+
+The biggest priority is reducing the time spent by our sales team researching prospects and manually writing personalised emails.
+
+---
+
+# 2. COMPANY BACKGROUND
+
+### Company
+
+iPath Infotech – DigizieFM
+
+We are an India-based company providing outsourced operational support, IT services, digital facilities management solutions, and recruitment support to UK-based businesses.
+
+### Our target market
+
+United Kingdom.
+
+### Industries we target
+
+- Facilities Services
+- Facilities Management
+- Real Estate
+- Construction
+- Property Management
+- Environmental Services
+- Security Services
+- Cleaning Services
+
+### Target company size
+
+1–200 employees.
+
+Allow the user to configure company-size filters.
+
+### Target decision-makers
+
+- CEO / CXO
+- Managing Director
+- Operations Director
+- Operations Manager
+- Facilities Manager
+- Helpdesk Manager
+- Property Manager
+- Contract Manager
+- Maintenance Manager
+- Service Desk Manager
+
+The system should also allow additional job titles to be added.
+
+### Our services
+
+**Facilities Management & Operational Support**
+
+- PPM Administration
+- Reactive Maintenance Coordination
+- 24/7/365 Helpdesk Support
+- Compliance Administration
+- Contractor Coordination
+- Procurement & Supply Chain Support
+- Scheduling and Workforce Coordination
+- Back-Office Administration
+
+**Finance & Accounts Support**
+
+- Finance Administration
+- Accounts Payable Support
+- Accounts Receivable Support
+- Invoice Processing
+- Financial Back-Office Support
+
+**IT & Digital Solutions**
+
+- Custom Software Development
+- Business Process Automation
+- Digital Facilities Management Applications
+- Workflow Digitisation
+- Web and Mobile Application Development
+- IT Support and Managed Services
+
+**Healthcare Recruitment Solutions**
+
+- Healthcare Staffing and Recruitment Support
+- Recruitment Administration
+- Candidate Sourcing and Coordination
+- Recruitment Back-Office Support
+
+The AI must understand these services and intelligently identify which services are relevant to each prospect.
+
+Do not promote all services to every company. Recommend only services that match the prospect's business needs.
+
+---
+
+# 3. LEAD GENERATION AND DATA IMPORT
+
+The application should support three lead acquisition methods.
+
+### A. API integrations
+
+Provide integration capability for:
+
+1. Apollo.io
+2. LinkedIn Sales Navigator (only through officially supported integrations or authorised exports)
+3. Companies House UK API
+
+Create a dedicated API configuration section where administrators can enter and manage API credentials.
+
+The system must respect the API terms, usage limits, and access restrictions of each provider.
+
+Do not build unauthorised LinkedIn scraping.
+
+### B. Excel / CSV upload
+
+Allow users to upload lead spreadsheets.
+
+Support common fields:
+
+- Company Name
+- Company Website
+- Company Domain
+- Company Registration Number
+- Contact First Name
+- Contact Last Name
+- Full Name
+- Job Title
+- Business Email
+- Phone Number
+- LinkedIn Profile
+- Company LinkedIn URL
+- Industry
+- Employee Count
+- Location
+- Country
+- Additional Information
+
+The system must automatically map uploaded columns to the application fields.
+
+If the column names are different, provide a manual field-mapping screen.
+
+### C. Lead validation
+
+Before importing, perform:
+
+- Duplicate contact detection.
+- Duplicate company detection.
+- Email format validation.
+- Company domain validation.
+- Missing information identification.
+- Company website verification.
+
+Allow users to review the import before confirming.
+
+Show import progress and a summary of successful, duplicate, and failed records.
+
+---
+
+# 4. COMPANY AND CONTACT DATABASE
+
+This is an important requirement.
+
+The database must be company-centric rather than treating every contact as an independent lead.
+
+### Company profile structure
+
+Every company should have a master profile containing:
+
+- Company Name
+- Website
+- Company Domain
+- Companies House Registration Number
+- Industry
+- Employee Size
+- Company Location
+- LinkedIn URL
+- Company Description
+- Company Research Report
+- Identified Business Opportunities
+- Recommended iPath Services
+- Current Sales Stage
+- Outreach History
+- Internal Notes
+
+### Contact profile structure
+
+Each company can have multiple contacts.
+
+For example:
+
+ABC Facilities Ltd.
+
+- John Smith – Managing Director
+- David Brown – Operations Director
+- Sarah Wilson – Facilities Manager
+- Michael Jones – Helpdesk Manager
+
+Each contact must have their own:
+
+- Name
+- Job Title
+- Email
+- Phone
+- LinkedIn URL
+- Contact Status
+- Email History
+- Engagement History
+- Follow-up Status
+
+### Duplicate management
+
+If a company already exists and a new contact is imported:
+
+- Do not create a second company.
+- Add the new contact to the existing company profile.
+- Preserve existing research and outreach history.
+- Identify duplicate contacts using email and other available identifiers.
+- Allow manual merging where automatic matching is uncertain.
+
+A company must have one consolidated account containing all its contacts and sales activities.
+
+---
+
+# 5. MOST IMPORTANT FEATURE: CLAUDE AI DEEP COMPANY RESEARCH
+
+This is the core intelligence engine of the application.
+
+After a lead is imported, the user should be able to select a company and click:
+
+**START AI DEEP RESEARCH**
+
+Claude AI should conduct comprehensive research on the company using available and permitted sources.
+
+### Research sources
+
+- Official company website.
+- About Us pages.
+- Services pages.
+- Company news.
+- Press releases.
+- Published articles.
+- Company blogs.
+- Public announcements.
+- Companies House information.
+- Publicly accessible LinkedIn company information through authorised sources.
+- Job advertisements and recruitment pages.
+- Industry news.
+- Expansion announcements.
+- Business developments.
+- Publicly available reports.
+
+Use web search and research APIs where required.
+
+Do not assume Claude's API automatically has live internet access. Build the research process using a suitable search provider or research API, then pass the collected evidence to Claude for analysis.
+
+### Research objectives
+
+Claude must understand:
+
+**A. Company Overview**
+
+- What does the company do?
+- What services does it provide?
+- Which geographical areas does it cover?
+- How large is its operation?
+- Who are its customers, where publicly identifiable?
+- What is its business model?
+- What are its main operational activities?
+
+**B. Recent Company Developments**
+
+Identify relevant developments, such as:
+
+- Business expansion.
+- New contracts.
+- New projects.
+- New geographical coverage.
+- Recruitment drives.
+- New service offerings.
+- Acquisitions.
+- New partnerships.
+- Technology investments.
+- Operational restructuring.
+- Business growth announcements.
+
+Prioritise recent information and show publication dates.
+
+**C. Operational Challenges and Opportunities**
+
+Look for evidence or reasonable indicators of:
+
+- Increasing operational workload.
+- Growing helpdesk requirements.
+- Expansion of maintenance operations.
+- Increasing contractor coordination.
+- PPM administration requirements.
+- Compliance documentation workload.
+- Recruitment and staffing challenges.
+- Inefficient manual processes.
+- Scheduling difficulties.
+- Back-office administrative workload.
+- Need for business process digitisation.
+- Technology or system integration opportunities.
+
+IMPORTANT: Never present an assumption as an established company problem.
+
+Clearly distinguish:
+1. Verified facts.
+2. Evidence-based opportunities.
+3. Hypotheses that need validation.
+
+**D. Match Their Requirements With Our Services**
+
+Claude should analyse the research and identify where iPath Infotech can help.
+
+For example:
+
+If a company is expanding its facilities management contracts:
+
+Potential opportunity:
+- PPM Administration.
+- Reactive Maintenance Coordination.
+- Contractor Coordination.
+- 24/7 Helpdesk Support.
+
+If a company is advertising multiple helpdesk or administrative vacancies:
+
+Potential opportunity:
+- Offshore Helpdesk Support.
+- Back-Office Administration.
+- Workforce Coordination.
+- Finance & Accounts Support, if relevant.
+
+If a company is operating through manual processes:
+
+Potential opportunity:
+- Digital FM Application.
+- Custom Workflow Automation.
+- Maintenance Management Software.
+- Business Process Digitisation.
+
+If a company has growing compliance responsibilities:
+
+Potential opportunity:
+- Compliance Administration.
+- Document Management.
+- Certificate Tracking.
+- Automated Compliance Reporting.
+
+### Research output format
+
+Every research report must contain:
+
+1. Executive Summary.
+2. Company Background.
+3. Business Activities.
+4. Recent Developments.
+5. Potential Operational Challenges.
+6. Identified Growth Opportunities.
+7. Recommended iPath Services.
+8. How Offshore Support Can Help.
+9. How Digital FM / IT Solutions Can Help.
+10. Suggested Business Conversation.
+11. Sources and Evidence.
+12. Research Date.
+13. Confidence Level.
+
+For each important finding, include:
+- Finding.
+- Supporting evidence.
+- Source URL.
+- Publication date, if available.
+- Why this matters.
+- Potential iPath solution.
+
+### Research quality requirements
+
+- Never invent company information.
+- Never invent news, articles, contracts, or business developments.
+- Provide clickable source links.
+- Distinguish verified information from AI-generated analysis.
+- Record research date.
+- Allow users to refresh research.
+- Save research reports against the company profile.
+- Do not repeat research unnecessarily if a recent report already exists.
+
+Allow users to research one company or select multiple companies for bulk research.
+
+---
+
+# 6. AI PERSONALISATION AND EMAIL GENERATION
+
+Once company research is completed, provide a button:
+
+**GENERATE PERSONALised EMAILS**
+
+The AI must use:
+
+1. Company research.
+2. Identified business opportunities.
+3. Recommended iPath services.
+4. Contact's name.
+5. Contact's job title.
+6. Contact's likely business responsibilities.
+7. Previous communication history, if available.
+
+### Email personalisation
+
+The email must be relevant to both the company and the individual.
+
+For example:
+
+For a Managing Director:
+Focus on business growth, operational efficiency, cost optimisation and scalability.
+
+For an Operations Director:
+Focus on workload management, operational efficiency, service delivery and resource optimisation.
+
+For a Facilities Manager:
+Focus on PPM administration, reactive maintenance, compliance and contractor coordination.
+
+For a Helpdesk Manager:
+Focus on 24/7 helpdesk coverage, call handling, job logging and reactive maintenance coordination.
+
+For a Property Manager:
+Focus on maintenance coordination, contractor management, compliance and property operations.
+
+Do not generate generic emails.
+
+Do not simply mention the company's name and call that personalisation.
+
+The email must demonstrate that we understand something meaningful about the prospect's business.
+
+### Email generation options
+
+For each contact, generate 3–4 alternative email versions:
+
+1. Professional & Consultative.
+2. Direct & Business-Focused.
+3. Insight-Led & Opportunity-Focused.
+4. Friendly & Relationship-Building.
+
+Each version should contain:
+
+- Subject line.
+- Personalised greeting.
+- Relevant company-specific opening.
+- Identified business opportunity.
+- Relevant iPath service.
+- Business value proposition.
+- Natural call to action.
+- Professional signature.
+
+### Writing style
+
+- British English.
+- Professional.
+- Human-sounding.
+- Concise.
+- Natural.
+- Confident but not pushy.
+- Avoid excessive marketing language.
+- Avoid generic AI phrases.
+- Avoid making unsupported claims.
+- Avoid long paragraphs.
+
+The email should feel as if a knowledgeable business development professional personally researched the company.
+
+### Email review interface
+
+Every generated email must enter a review queue.
+
+The user should be able to:
+
+- Preview the complete email.
+- Edit the subject.
+- Edit the email body.
+- Regenerate the email.
+- Switch between 3–4 tone options.
+- Request further customisation.
+- Approve.
+- Reject.
+- Save as draft.
+
+Never send an initial email without explicit user approval.
+
+---
+
+# 7. AUTOMATED FOLLOW-UP EMAIL SYSTEM
+
+After the initial email is successfully sent, automatically create a follow-up sequence.
+
+All follow-ups must be calculated from the initial email dispatch date.
+
+### Required follow-up cadence
+
+Initial Email:
+Day 0.
+
+First Follow-up:
+Day 3–4.
+
+Second Follow-up:
+Day 5–6.
+
+Third Follow-up:
+Day 8–10.
+
+The system should allow an administrator to configure the exact number of business days within these ranges.
+
+### Working-day calculation
+
+- Monday to Friday are working days.
+- Saturday and Sunday must be excluded.
+- The scheduler must not send emails on weekends.
+- Optionally support UK bank holidays.
+- All scheduling should use UK time (Europe/London).
+- Account for daylight saving changes.
+
+### Follow-up generation
+
+Claude AI must generate a different follow-up email at each stage.
+
+Follow-ups must be context-aware.
+
+**First Follow-up:**
+
+- Reference the initial outreach naturally.
+- Introduce or reinforce one relevant business opportunity.
+- Encourage a response.
+
+**Second Follow-up:**
+
+- Offer another useful business insight.
+- Highlight a relevant service or operational benefit.
+- Use a different approach from the first follow-up.
+
+**Third Follow-up:**
+
+- Use a polite final follow-up approach.
+- Create a natural reason to respond.
+- Offer a simple next step.
+- Avoid sounding desperate or overly persistent.
+
+Do not simply generate emails saying "Just following up on my previous email."
+
+Every follow-up should provide a reason for the prospect to engage.
+
+### Follow-up approval
+
+Every follow-up email must enter a separate review queue before dispatch.
+
+The user should be able to:
+
+- View scheduled follow-ups.
+- Preview the draft.
+- Edit it.
+- Regenerate it.
+- Approve and send.
+- Reschedule.
+- Skip a follow-up.
+- Pause the entire sequence.
+
+Do not automatically send an unapproved AI-generated follow-up.
+
+### Important stopping conditions
+
+Automatically pause the sequence when:
+
+- A prospect replies.
+- A prospect expresses interest.
+- A meeting is booked.
+- A prospect requests no further contact.
+- A contact is marked not interested.
+- An email bounces.
+- A user manually pauses the sequence.
+
+Never send another automated follow-up after a reply or opt-out until the user explicitly decides how to proceed.
+
+---
+
+# 8. COMPANY SALES STAGE AND CONTACT ENGAGEMENT TRACKING
+
+Each company must have a consolidated sales status.
+
+Create the following statuses:
+
+1. New Lead.
+2. Research Pending.
+3. Research Completed.
+4. Email Drafted.
+5. Awaiting Approval.
+6. Initial Email Sent.
+7. First Follow-up Sent.
+8. Second Follow-up Sent.
+9. Third Follow-up Sent.
+10. Replied.
+11. Interested.
+12. Not Interested.
+13. Discussion Ongoing.
+14. Meeting Booked.
+15. Qualified Opportunity.
+16. Won.
+17. Lost.
+18. On Hold.
+19. Do Not Contact.
+
+Allow users to manually change the status.
+
+Also maintain individual contact statuses because different people within the same company may have different engagement levels.
+
+### Engagement tracking
+
+Provide:
+
+- Initial email date.
+- Follow-up dates.
+- Email delivery status.
+- Bounce status.
+- Reply status.
+- Reply date.
+- Meeting date.
+- Last interaction.
+- Next scheduled activity.
+- Internal notes.
+
+Where supported by the email provider, use webhooks to synchronise replies and delivery events.
+
+Email opens and click tracking should be optional, privacy-conscious, and compliant with applicable UK rules.
+
+---
+
+# 9. EMAIL INTEGRATION
+
+Create an Email Configuration section.
+
+Support integration with:
+
+- Gmail / Google Workspace.
+- Microsoft 365 / Outlook.
+
+Use OAuth authentication wherever possible.
+
+Allow administrators to:
+
+- Connect their email account.
+- Select the sending email address.
+- Configure sender name.
+- Configure signature.
+- Test email connectivity.
+- View sending status.
+- View sent email history.
+
+All outgoing emails must be sent through the authorised connected email account.
+
+Store email threads and associate them with the relevant company and contact.
+
+Use email provider message IDs and conversation/thread IDs to maintain conversation history.
+
+---
+
+# 10. MAIN APPLICATION DASHBOARD
+
+Use my attached screenshot as the primary visual reference.
+
+The design should follow a modern SaaS dashboard layout.
+
+### Branding
+
+Company: iPath Infotech.
+
+Product: DigizieFM.
+
+Tagline: Sales Intelligence & Email Automation Platform.
+
+### Theme
+
+Use a professional colour combination:
+
+- Navy Blue.
+- Royal Blue.
+- White.
+- Light Grey.
+- Subtle Green for successful activities.
+- Orange for pending approvals.
+- Red for errors and critical alerts.
+
+Use clean typography, professional cards, rounded corners, subtle borders, and consistent spacing.
+
+The application must be responsive for desktop, tablet and mobile.
+
+### Main navigation
+
+Create these sections:
+
+1. Dashboard.
+2. Companies & Leads.
+3. AI Company Research.
+4. Review Emails.
+5. Follow-up Calendar.
+6. Leads & Engagement.
+7. Sales Pipeline.
+8. Email History.
+9. API & Integrations.
+10. Settings.
+
+### Dashboard cards
+
+Show the following live statistics:
+
+- Total Companies.
+- Total Contacts.
+- Research Pending.
+- Research Completed.
+- Emails Awaiting Approval.
+- Initial Emails Sent.
+- Follow-ups Due.
+- Replies Received.
+- Interested Prospects.
+- Meetings Booked.
+- Qualified Opportunities.
+- Deals Won.
+
+### Dashboard workflow cards
+
+**STEP 1: UPLOAD LEADS**
+
+Upload Excel / CSV and connect lead sources.
+
+**STEP 2: AI RESEARCH**
+
+Research companies and identify opportunities.
+
+**STEP 3: REVIEW EMAILS**
+
+Review and approve personalised email drafts.
+
+**STEP 4: FOLLOW-UPS**
+
+Review and approve scheduled follow-up drafts.
+
+**STEP 5: PIPELINE**
+
+Track engagement, discussions and opportunities.
+
+### Recent activity section
+
+Display:
+
+- Recently imported companies.
+- Recently completed research.
+- Emails awaiting approval.
+- Emails sent.
+- Upcoming follow-ups.
+- Recent replies.
+- Meetings booked.
+
+Every card, button, statistic and navigation item must be clickable and lead to the appropriate functional screen.
+
+---
+
+# 11. COMPANIES & LEADS MANAGEMENT SCREEN
+
+Create a professional data table with:
+
+- Company Name.
+- Industry.
+- Website.
+- Contact Name.
+- Job Title.
+- Email.
+- Employee Size.
+- Research Status.
+- Email Status.
+- Follow-up Stage.
+- Engagement Status.
+- Last Activity.
+- Next Activity.
+
+### Filters
+
+- Industry.
+- Company Size.
+- Job Title.
+- Location.
+- Research Status.
+- Email Status.
+- Follow-up Stage.
+- Engagement Status.
+- Date Added.
+- Assigned Salesperson.
+
+### Bulk actions
+
+- Start AI Research.
+- Generate Email Drafts.
+- Assign Salesperson.
+- Export Data.
+- Change Status.
+- Pause Outreach.
+
+---
+
+# 12. AI RESEARCH CENTRE
+
+Create a separate research management screen.
+
+Display companies with:
+
+- Research Status.
+- Company Name.
+- Industry.
+- Last Research Date.
+- Number of Opportunities Identified.
+- Recommended Services.
+- Research Confidence.
+
+Allow users to:
+
+- Start research.
+- Stop research.
+- Retry failed research.
+- Refresh research.
+- View full reports.
+- Export research reports.
+- Select multiple companies for bulk research.
+
+Provide a research progress indicator.
+
+---
+
+# 13. EMAIL REVIEW CENTRE
+
+Create an inbox-style email approval interface.
+
+Separate tabs:
+
+- Initial Emails.
+- First Follow-ups.
+- Second Follow-ups.
+- Third Follow-ups.
+
+Each email should display:
+
+- Company.
+- Recipient.
+- Job Title.
+- Subject.
+- AI-generated email.
+- Research insight used.
+- Recommended service.
+- Scheduled date.
+- Approval status.
+
+Provide actions:
+
+- Approve & Send.
+- Edit.
+- Regenerate.
+- Reject.
+- Save Draft.
+
+Support selecting multiple drafts for review, but require explicit confirmation before sending.
+
+---
+
+# 14. FOLLOW-UP CALENDAR
+
+Create an interactive calendar.
+
+Display:
+
+- Initial email dispatches.
+- First follow-ups.
+- Second follow-ups.
+- Third follow-ups.
+- Meetings.
+- Overdue activities.
+
+Use colour coding to distinguish activity types.
+
+Allow users to:
+
+- Click a calendar event.
+- Open the associated company profile.
+- View the email.
+- Edit the schedule.
+- Reschedule.
+- Skip an activity.
+
+Include daily, weekly and monthly views.
+
+---
+
+# 15. SALES PIPELINE
+
+Create a Kanban-style sales pipeline.
+
+Columns:
+
+- New Leads.
+- Research Completed.
+- Initial Outreach.
+- Follow-up.
+- Replied.
+- Interested.
+- Discussion.
+- Meeting Booked.
+- Qualified.
+- Won.
+- Lost.
+
+Allow users to drag and drop company cards between stages.
+
+Show:
+
+- Company Name.
+- Main Contact.
+- Industry.
+- Estimated Deal Value.
+- Last Interaction.
+- Next Action.
+- Assigned Salesperson.
+
+Provide a consolidated company timeline showing every interaction.
+
+---
+
+# 16. AI ENGINE AND TECHNICAL ARCHITECTURE
+
+Build the application using a scalable architecture.
+
+Suggested stack:
+
+Frontend:
+- React / Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Professional component library.
+
+Backend:
+- Python FastAPI or Node.js.
+- REST APIs.
+- Background job processing.
+
+Database:
+- PostgreSQL.
+
+AI:
+- Anthropic Claude API.
+- Use a model suitable for complex company research and personalised business writing.
+- Keep model selection configurable.
+
+Research:
+- Search API integration.
+- Website content extraction.
+- Official Companies House API.
+- Other authorised information sources.
+
+Background processing:
+- Redis and Celery / equivalent job queue.
+- Scheduled follow-up engine.
+- Retry and failure handling.
+
+Email:
+- Gmail API.
+- Microsoft Graph API.
+
+Deployment:
+- Cloud-ready architecture.
+- Environment variable configuration.
+- Secure API credential storage.
+
+The architecture must support multiple team members and future expansion.
+
+### Important API security
+
+- Never expose API keys in frontend code.
+- Store secrets securely on the backend.
+- Use environment variables or a secure secrets manager.
+- Apply role-based access.
+- Record important user actions.
+- Protect customer and prospect information.
+- Use secure OAuth token handling.
+
+### AI processing architecture
+
+Do not make the frontend wait for lengthy research requests.
+
+Use asynchronous jobs.
+
+Example workflow:
+
+Lead Uploaded → Company Matching → Contact Validation → Research Job → Research Report → Opportunity Analysis → Email Draft Generation → Review Queue → Approved Email → Email Dispatch → Follow-up Scheduler.
+
+Show progress and error messages at each stage.
+
+---
+
+# 17. USER MANAGEMENT AND TEAM ACCESS
+
+Create role-based access.
+
+Administrator:
+- Full application access.
+- API configuration.
+- User management.
+- Email configuration.
+- Sales reports.
+- System settings.
+
+Sales Manager:
+- View all companies.
+- View team activities.
+- Assign leads.
+- Review sales pipeline.
+- View team performance.
+
+Sales Executive:
+- Manage assigned leads.
+- Start research.
+- Review email drafts.
+- Send approved emails.
+- Manage follow-ups.
+- Update sales stages.
+
+Maintain an audit log of important actions.
+
+---
+
+# 18. UK GDPR, PECR AND OUTREACH COMPLIANCE
+
+The platform will be used for UK B2B prospecting.
+
+Build appropriate compliance controls into the application.
+
+- Support UK GDPR and applicable PECR requirements.
+- Distinguish corporate subscribers from sole traders and other individual subscribers.
+- Do not assume every business email address can automatically receive marketing emails.
+- Record the source of contact information.
+- Record the applicable lawful basis and outreach eligibility assessment.
+- Maintain a suppression and Do Not Contact list.
+- Include appropriate sender identification and opt-out information.
+- Respect unsubscribe requests immediately.
+- Do not contact suppressed addresses through another contact record.
+- Support data retention and deletion requests.
+- Restrict access to personal data.
+- Maintain audit records.
+
+Include an outreach eligibility check before a contact enters an email sequence.
+
+---
+
+# 19. ANALYTICS AND REPORTING
+
+Create a sales performance dashboard.
+
+Metrics:
+
+- Leads imported per week/month.
+- Companies researched.
+- Research completion rate.
+- Email drafts generated.
+- Emails approved.
+- Emails sent.
+- Reply rate.
+- Positive reply rate.
+- Meetings booked.
+- Qualified opportunities.
+- Won deals.
+- Lost deals.
+- Conversion by industry.
+- Conversion by job title.
+- Conversion by email approach.
+- Performance by salesperson.
+
+Allow exporting reports to Excel and CSV.
+
+---
+
+# 20. IMPORTANT APPLICATION BEHAVIOUR
+
+The application must be fully functional.
+
+Do not create buttons that look clickable but do nothing.
+
+Every major feature must be connected to its backend function.
+
+Do not use hardcoded dashboard statistics once real data is available.
+
+Do not use fake AI research results.
+
+If an API has not been configured, show a clear connection status and setup instructions.
+
+If a research job fails, allow retrying without duplicating existing records.
+
+Prevent accidental duplicate emails.
+
+Use email sending idempotency and record successful dispatches.
+
+Keep a complete history of edits, approvals, sending, follow-ups and status changes.
+
+Make the system reliable and easy for non-technical sales team members.
+
+---
+
+# 21. DEVELOPMENT APPROACH
+
+Build this as a proper application in manageable stages.
+
+### Phase 1 – Core application
+
+- Authentication.
+- Dashboard.
+- Company database.
+- Contact database.
+- Excel / CSV import.
+- Duplicate detection.
+- Company profiles.
+
+### Phase 2 – AI intelligence
+
+- Claude API integration.
+- Research API integration.
+- Deep company research.
+- Opportunity identification.
+- Service matching.
+- Research report storage.
+
+### Phase 3 – AI email generation
+
+- Personalised initial email generation.
+- Four tone variations.
+- Email editing.
+- Review and approval.
+- Email integration.
+
+### Phase 4 – Follow-up automation
+
+- Working-day scheduler.
+- Follow-up email generation.
+- Follow-up approval.
+- Calendar.
+- Reply detection.
+- Sequence pause and resume.
+
+### Phase 5 – Sales management
+
+- Company engagement tracking.
+- Contact status.
+- Sales pipeline.
+- Team management.
+- Reporting and analytics.
+
+### Phase 6 – Production readiness
+
+- Security testing.
+- API error handling.
+- Performance optimisation.
+- Automated testing.
+- Deployment.
+- Documentation.
+
+---
+
+# 22. FINAL ACCEPTANCE CRITERIA
+
+Before declaring the project complete, demonstrate the following end-to-end scenario:
+
+1. Upload an Excel file containing 10 UK facilities management companies and their contacts.
+2. The application identifies duplicate companies and consolidates contacts.
+3. Select one company and start AI deep research.
+4. Claude identifies genuine company developments and potential business opportunities with supporting sources.
+5. The application recommends relevant iPath services.
+6. Generate four personalised initial email alternatives for a selected decision-maker.
+7. Edit and approve one email.
+8. Send it through the connected company email account.
+9. Automatically create the three follow-up activities.
+10. Generate personalised follow-up drafts using the company's research and previous email history.
+11. Review and approve the follow-ups.
+12. Simulate a reply and confirm that the remaining sequence pauses.
+13. Update the company status to Interested or Meeting Booked.
+14. Confirm that the dashboard and pipeline reflect the latest activity.
+
+Also test weekend exclusions, duplicate prevention, email failures, and unsubscribe handling.
+
+---
+
+# 23. HOW I WANT YOU TO START
+
+First, analyse the complete requirements and propose the application architecture.
+
+Then:
+
+1. Create the project structure.
+2. Design the database schema.
+3. Build the frontend.
+4. Develop the backend.
+5. Connect the AI and external integrations.
+6. Implement the business workflows.
+7. Test the complete application.
+
+If an existing application or codebase is provided, inspect and reuse its working components rather than unnecessarily rebuilding everything.
+
+Use the attached DigizieFM dashboard screenshot as the design reference.
+
+Do not stop after creating the dashboard.
+
+I want a working, scalable AI-powered sales automation application that my team can actually use to research UK prospects, generate personalised business emails, manage follow-ups and convert prospects into customers.
+
+If credentials are unavailable, build the integration interface and clearly identify the credentials needed. Do not simulate successful API connections.
+
+At every development stage, explain:
+- What has been completed.
+- What is working.
+- What requires API credentials.
+- What needs testing.
+- What remains to be developed.
+
+**Final objective: Automate the research and preparation work of our sales team so they can spend more time building relationships, having business conversations and closing deals.**

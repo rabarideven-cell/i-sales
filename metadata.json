@@ -1,0 +1,6 @@
+{
+  "name": "DigizieFM Enterprise Sales Agent Portal",
+  "description": "Enterprise automated B2B sales prospecting, lead acquisition from Companies House, Apollo.io, and LinkedIn, Gemini AI prospect intelligence, 200 daily personalized emails, multi-touch follow-ups, and Zoho CRM sync for DigizieFM & iPath Infotech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
